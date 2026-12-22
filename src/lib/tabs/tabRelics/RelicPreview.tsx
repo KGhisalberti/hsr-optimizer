@@ -68,6 +68,7 @@ export const RelicPreview = memo(function RelicPreview(props: {
   useShowcaseColors?: boolean,
   unhoverable?: boolean,
   fill?: boolean,
+  numericRolls?: boolean, // Show upgrade counts as +N instead of chevrons
 }) {
   const { t } = useTranslation('common')
   const {
@@ -81,6 +82,7 @@ export const RelicPreview = memo(function RelicPreview(props: {
     useShowcaseColors,
     unhoverable,
     fill,
+    numericRolls,
   } = props
 
   // Memoize merged relic object to avoid recreation on every render
@@ -181,7 +183,7 @@ export const RelicPreview = memo(function RelicPreview(props: {
           <RelicDivider />
 
           <div style={{ display: 'flex', flexDirection: 'column', gap: STAT_GAP }}>
-            {relic.substats.map((s, idx) => <RelicStatRow key={`substats-${idx}`} stat={s} main={false} relic={relic} t={t} />)}
+            {relic.substats.map((s, idx) => <RelicStatRow key={`substats-${idx}`} stat={s} main={false} relic={relic} numericRolls={numericRolls} t={t} />)}
             {relic.previewSubstats.map((s, idx) => <RelicStatRow key={`previews-${idx}`} stat={s} main={false} relic={relic} isPreview={true} t={t} />)}
             {fillerStats.map((x, idx) => <RelicStatRow key={`fillers-${idx}`} stat={x} main={false} relic={relic} t={t} />)}
           </div>

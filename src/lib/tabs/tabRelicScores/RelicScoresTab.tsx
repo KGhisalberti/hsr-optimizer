@@ -1,6 +1,7 @@
 import {
   Badge,
   Flex,
+  HoverCard,
   Text,
 } from '@mantine/core'
 import {
@@ -26,12 +27,13 @@ import type {
   ScorerMetadata,
 } from 'lib/relics/scoring/types'
 import { Assets } from 'lib/rendering/assets'
-
+import { ScoringType } from 'lib/scoring/scoringConfig'
 import { useGlobalStore } from 'lib/stores/app/appStore'
 import { useCharacterStore } from 'lib/stores/character/characterStore'
 import { useRelicStore } from 'lib/stores/relic/relicStore'
 import { useScoringStore } from 'lib/stores/scoring/scoringStore'
 import { AppPages } from 'lib/tabs/navigation/constants'
+import { RelicPreview } from 'lib/tabs/tabRelics/RelicPreview'
 import {
   type SimulatedMainStatUpgrade,
   simulateMainStatUpgrades,
@@ -342,10 +344,18 @@ function RelicScoreCell({ data, part }: CustomCellRendererProps<RelicScoreGridRo
   const result = data?.scores[part]
   if (!relic || !result) return <Text size='sm' c='dimmed'>—</Text>
   return (
-    <Flex align='center' gap={6}>
-      <img src={Assets.getSetImage(relic.set, relic.part)} style={{ width: 26, height: 26 }} loading='lazy' />
-      <ScoreText rating={result.rating} pct={result.percentScore} />
-    </Flex>
+    <HoverCard position='right' withArrow openDelay={150} closeDelay={50}>
+      <HoverCard.Target>
+        {/* Fills the cell so the popup opens from anywhere in it */}
+        <Flex align='center' justify='center' gap={6} style={{ width: '100%', height: '100%' }}>
+          <img src={Assets.getSetImage(relic.set, relic.part)} style={{ width: 26, height: 26 }} loading='lazy' />
+          <ScoreText rating={result.rating} pct={result.percentScore} />
+        </Flex>
+      </HoverCard.Target>
+      <HoverCard.Dropdown p={0} style={{ fontSize: 14 }}>
+        <RelicPreview relic={relic} score={result} scoringType={ScoringType.SUBSTAT_SCORE} unhoverable numericRolls />
+      </HoverCard.Dropdown>
+    </HoverCard>
   )
 }
 

@@ -19,7 +19,14 @@ export type SubstatDetails = {
 }
 
 export const RelicStatRow = memo(
-  function RelicStatRow({ stat, main, relic, isPreview = false, t }: { stat: SubstatDetails, main: boolean, relic: Relic, isPreview?: boolean, t: TFunction }) {
+  function RelicStatRow({ stat, main, relic, isPreview = false, numericRolls = false, t }: {
+    stat: SubstatDetails,
+    main: boolean,
+    relic: Relic,
+    isPreview?: boolean,
+    numericRolls?: boolean,
+    t: TFunction,
+  }) {
     if (!stat?.stat || stat.value == null) {
       return (
         <img
@@ -50,7 +57,7 @@ export const RelicStatRow = memo(
           ? (
             <div className={styles.substatValue}>
               <div className={styles.rollsContainer}>
-                {generateRolls(stat)}
+                {numericRolls ? generateNumericRolls(stat) : generateRolls(stat)}
               </div>
               {displayValue}
             </div>
@@ -132,6 +139,13 @@ const CHEVRON_SVGS: Record<number, React.JSX.Element> = {
       </g>
     </svg>
   ),
+}
+
+const numericRollsStyle = { color: 'var(--mantine-color-blue-4)', fontWeight: 700 }
+
+function generateNumericRolls(stat: SubstatDetails) {
+  if (!stat.addedRolls) return null
+  return <span style={numericRollsStyle}>+{stat.addedRolls}</span>
 }
 
 function generateRolls(stat: SubstatDetails) {
